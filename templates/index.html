@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Diri</title>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h2, h3 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        form {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; 
+            font-family: inherit;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9; 
+        }
+
+        a {
+            color: #e74c3c; 
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden; 
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1; 
+        }
+
+        hr {
+            display: none; 
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Formulir Data Diri</h2>
+    
+    <form action="{%if orang_edit%}/edit/{{orang_edit[0]}}{%else%}/{%endif%}" method="post">
+        
+        <label for="nama">Nama Lengkap</label>
+        <input type="text" id="nama" name="nama" placeholder="Masukkan Nama"
+            value="{%if orang_edit%}{{orang_edit[1]}}{%endif%}" required>
+        
+        <label for="umur">Umur (Tahun)</label>
+        <input type="number" id="umur" name="umur" placeholder="Masukkan Umur"
+            value="{%if orang_edit%}{{orang_edit[2]}}{%endif%}" required>
+        
+        <label for="jenis_kelamin">Jenis Kelamin</label>
+        <select name="jenis_kelamin" id="jenis_kelamin" required>
+            <option value="" disabled {% if not orang_edit %}selected{% endif %}>-- Pilih --</option>
+            <option value="Laki-laki" {% if orang_edit and orang_edit[3]=='Laki-laki' %} selected {% endif %}>Laki-laki</option>
+            <option value="Perempuan" {% if orang_edit and orang_edit[3]=='Perempuan' %} selected {% endif %}>Perempuan</option>
+        </select>
+        
+        <label for="alamat">Alamat Tinggal</label>
+        <input type="text" id="alamat" name="alamat" placeholder="Masukkan Alamat"
+            value="{%if orang_edit%}{{orang_edit[4]}}{%endif%}" required>
+        
+        <!-- Bungkus tombol untuk merapikan -->
+        <div>
+            <button type="submit">{% if orang_edit %}Update Data{% else %}Simpan Data{% endif %}</button>
+            {% if orang_edit %} 
+                <a href="{{ url_for('index') }}" style="color: #7f8c8d; margin-left: 15px;">Batal Edit</a> 
+            {% endif %}
+        </div>
+    </form>
+
+    <h3>Daftar Orang Tersimpan</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Umur</th>
+                <th>Gender</th>
+                <th>Alamat</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for orang in data_orang %}
+            <tr>
+                <td>{{loop.index}}</td>
+                <td>{{orang[1]}}</td>
+                <td>{{orang[2]}}</td>
+                <td>{{orang[3]}}</td>
+                <td>{{orang[4]}}</td>
+                <td>
+                    <a href="/persiapanedit/{{orang[0]}}" style="color: #3498db;">Edit</a> | 
+                    <a href="/hapus/{{orang[0]}}" onclick="return confirm('Yakin ingin menghapus data ini?');">Hapus</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" style="text-align: center; color: #7f8c8d;">Belum ada data yang tersimpan.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+
+</html>
